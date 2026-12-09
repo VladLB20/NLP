@@ -35,7 +35,7 @@ def generate(model, tok, text,
 name = "ai-forever/rugpt3large_based_on_gpt2"
 tok, model = load_tokenizer_and_model(name)
 
-device = "cuda" if torch.cuda.is_available() else "cpu"
+device = "cpu"
 model = model.to(device)
 model.eval()
 
