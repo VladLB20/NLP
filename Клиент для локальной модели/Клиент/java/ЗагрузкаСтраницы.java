@@ -10,10 +10,13 @@ import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.util.Locale;
 
-public class ЗагрузкаСтраницы {
+public class ЗагрузкаСтраницы
+{
     @Tool("Fetches the page by the requested URL and returns its content as a string.")
-    public String fetchURL(@P("The address of the page to fetch") String url) {
-        try {
+    public String fetchURL(@P("The address of the page to fetch") String url) 
+    {
+        try
+        {
             System.out.println("fetchURL: " + url);
 
             HttpClient client = HttpClient.newBuilder()
@@ -30,8 +33,10 @@ public class ЗагрузкаСтраницы {
             HttpResponse<InputStream> response = client.send(
                     request, HttpResponse.BodyHandlers.ofInputStream());
 
-            try (InputStream body = response.body()) {
-                if (response.statusCode() < 200 || response.statusCode() >= 300) {
+            try (InputStream body = response.body()) 
+            {
+                if (response.statusCode() < 200 || response.statusCode() >= 300)
+                {
                     return "HTTP error: " + response.statusCode();
                 }
 
@@ -44,7 +49,8 @@ public class ЗагрузкаСтраницы {
 
                 System.out.println("Content-Type: " + contentType);
 
-                if (contentType.isEmpty()) {
+                if (contentType.isEmpty())
+                {
                     return "Unknown content type.";
                 }
 
@@ -52,18 +58,22 @@ public class ЗагрузкаСтраницы {
                         || contentType.equals("application/json")
                         || contentType.equals("application/xml")
                         || contentType.endsWith("+json")
-                        || contentType.endsWith("+xml")) {
+                        || contentType.endsWith("+xml")) 
+                {
                     byte[] data = body.readNBytes(6001);
-                    if (data.length > 6000) {
-                        return new String(data, 0, 6000, StandardCharsets.UTF_8)
-                                + "\n[Page content truncated]";
+                    if (data.length > 6000) 
+                    {
+                        return new String(data, 0, 6000, StandardCharsets.UTF_8) + "\n[Page content truncated]";
                     }
                     return new String(data, StandardCharsets.UTF_8);
                 }
 
                 return "This content is not supported as text. Think again.";
             }
-        } catch (Exception e) {
+        } 
+
+        catch (Exception e) 
+        {
             return "Error: " + e.getMessage();
         }
     }
