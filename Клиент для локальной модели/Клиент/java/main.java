@@ -6,7 +6,7 @@ import dev.langchain4j.service.AiServices;
 import java.time.Duration;
 import java.util.Scanner;
 
-public class Главный {
+public class Main {
     public static void main(String[] args) {
         OpenAiChatModel model = OpenAiChatModel.builder()
                 .baseUrl("http://localhost:8000/v1")

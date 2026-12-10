@@ -1,7 +1,7 @@
 <project xmlns="http://maven.apache.org/POM/4.0.0">
     <modelVersion>4.0.0</modelVersion>
     <groupId>lab</groupId>
-    <artifactId>nlp-lab6</artifactId>
+    <artifactId>lab6</artifactId>
     <version>1.0</version>
 
     <properties>
@@ -24,6 +24,7 @@
     </dependencies>
 
     <build>
+        <sourceDirectory>java</sourceDirectory>
         <plugins>
             <plugin>
                 <groupId>org.apache.maven.plugins</groupId>
@@ -38,7 +39,7 @@
                 <artifactId>exec-maven-plugin</artifactId>
                 <version>3.5.0</version>
                 <configuration>
-                    <mainClass>Главный</mainClass>
+                    <mainClass>Main</mainClass>
                 </configuration>
             </plugin>
         </plugins>
