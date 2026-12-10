@@ -47,7 +47,7 @@ logits_processor = LogitsProcessorList([processor])
 torch.manual_seed(42)
 outputs = model.generate(
     **inputs,
-    max_new_tokens=100,
+    max_new_tokens=500,
     do_sample=True,
     temperature=0.9,
     logits_processor=logits_processor,
