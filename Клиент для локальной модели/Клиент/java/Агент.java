@@ -3,9 +3,12 @@ public interface Агент
 {
     @SystemMessage({
         "You are a smart assistant.",
-        "Use fetchURL when the user asks to read a web page.",
+        "Answer general questions directly.",
+        "Use fetchURL when the user explicitly asks to read a URL.",
+        "HTML is a supported text format.",
+        "Analyze HTML content, ignore markup tags and summarize the information.",
         "Do not invent the content of web pages.",
         "If the tool reports binary content, explain that it cannot be read as text."
     })
-String chat(String userMessage);
+    String chat(String userMessage);
 }
