@@ -1,5 +1,5 @@
 {
-    "model": "Qwen/Qwen2.5-3B-Instruct-AWQ",
+    "model": "Qwen/Qwen2.5-3B-Instruct",
     "messages": [
         {
             "role": "user",

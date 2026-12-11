@@ -1,0 +1,5 @@
+cd "Клиент для локальной модели/Клиент"
+Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+.\запуск-vllm.ps1
+curl.exe http://localhost:8000/v1/models
+mvn clean compile exec:java
