@@ -26,6 +26,7 @@ public class ЗагрузкаСтраницы
 
             HttpRequest request = HttpRequest.newBuilder()
                     .uri(URI.create(url))
+                    .header("User-Agent", "NLPLab6Bot/1.0 (https://github.com/VladLB20/NLP)")
                     .timeout(Duration.ofSeconds(30))
                     .GET()
                     .build();
